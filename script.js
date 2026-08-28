@@ -5,7 +5,7 @@ function initSplash() {
   const enterBtn = document.getElementById('enterBtn');
   const heartsAround = document.getElementById('heartsAround');
 
-  const heartSymbols = ['💜', '💗', '💕', '💖', '✨', '💜'];
+  const heartSymbols = ['💜', '💗', '💕', '💖', '✨', '❤️', '💙', '🩵'];
   for (let i = 0; i < 18; i++) {
     const heart = document.createElement('span');
     heart.classList.add('floating-heart');
