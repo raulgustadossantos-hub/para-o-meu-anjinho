@@ -5,7 +5,6 @@ function initSplash() {
   const enterBtn = document.getElementById('enterBtn');
   const heartsAround = document.getElementById('heartsAround');
 
-  // Corações flutuantes na tela de entrada
   const heartSymbols = ['💜', '💗', '💕', '💖', '✨', '💜'];
   for (let i = 0; i < 18; i++) {
     const heart = document.createElement('span');
@@ -30,7 +29,6 @@ function initSplash() {
   });
 }
 
-// ===== Criar estrelas =====
 function createStars() {
   const starsContainer = document.getElementById('stars');
   if (!starsContainer || starsContainer.children.length > 0) return;
@@ -55,7 +53,6 @@ function createStars() {
   }
 }
 
-// ===== Reveal on scroll =====
 function revealOnScroll() {
   const reveals = document.querySelectorAll('.reveal');
 
@@ -70,7 +67,6 @@ function revealOnScroll() {
   });
 }
 
-// ===== Esconder scroll hint =====
 function hideScrollHint() {
   const hint = document.querySelector('.scroll-hint');
   if (hint && window.scrollY > 80) {
@@ -79,9 +75,39 @@ function hideScrollHint() {
   }
 }
 
-// ===== Inicialização =====
+function initLightbox() {
+  const box = document.getElementById('lightbox');
+  const img = document.getElementById('lightboxImg');
+  const caption = document.getElementById('lightboxCaption');
+  if (!box || !img) return;
+
+  function close() {
+    box.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.gallery-item').forEach((item) => {
+    item.addEventListener('click', () => {
+      const photo = item.querySelector('img');
+      const text = item.querySelector('.photo-caption');
+      if (!photo) return;
+      img.src = photo.src;
+      img.alt = photo.alt;
+      caption.textContent = text ? text.textContent : photo.alt;
+      box.hidden = false;
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  box.addEventListener('click', close);
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !box.hidden) close();
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initSplash();
+  initLightbox();
 
   window.addEventListener('scroll', () => {
     revealOnScroll();
